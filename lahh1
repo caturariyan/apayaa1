@@ -1,0 +1,96 @@
+#include <iostream>
+using namespace std;
+
+class PembalikBilangan {
+private:
+    int bilangan;
+
+public:
+    // Constructor
+    PembalikBilangan(int angka = 0) {
+        bilangan = angka;
+    }
+    
+    // Setter
+    void setBilangan(int angka) {
+        if (angka >= 0 && angka <= 99999) {  // Maksimal 5 digit
+            bilangan = angka;
+        } else {
+            cout << "Error: Maksimal 5 digit!" << endl;
+            bilangan = 0;
+        }
+    }
+    
+    // Getter
+    int getBilangan() {
+        return bilangan;
+    }
+    
+    // Metode Iteratif
+    int balikIteratif() {
+        int num = bilangan;
+        int terbalik = 0;
+        
+        while (num > 0) {
+            int digit = num % 10;        // Ambil digit terakhir
+            terbalik = terbalik * 10 + digit;  // Tambahkan ke hasil
+            num = num / 10;              // Buang digit terakhir
+        }
+        
+        return terbalik;
+    }
+    
+    // Metode Rekursif
+    int balikRekursif(int num = -1) {
+        if (num == -1) {  // Jika pertama kali dipanggil
+            num = bilangan;
+        }
+        
+        // Base case
+        if (num == 0) {
+            return 0;
+        }
+        
+        // Recursive case
+        int digitTerakhir = num % 10;
+        int sisaAngka = num / 10;
+        
+        // Hitung jumlah digit sisa angka
+        int jumlahDigit = 0;
+        int temp = sisaAngka;
+        while (temp > 0) {
+            jumlahDigit++;
+            temp /= 10;
+        }
+        
+        return digitTerakhir * pangkat10(jumlahDigit) + balikRekursif(sisaAngka);
+    }
+
+private:
+    // Helper function untuk menghitung 10^pangkat
+    int pangkat10(int pangkat) {
+        int hasil = 1;
+        for (int i = 0; i < pangkat; i++) {
+            hasil *= 10;
+        }
+        return hasil;
+    }
+};
+
+int main() {
+    PembalikBilangan pembalik;
+    int input;
+    
+    cout << "Masukkan bilangan (maksimal 5 digit): ";
+    cin >> input;
+    
+    // Set bilangan
+    pembalik.setBilangan(input);
+    
+    // Tampilkan hasil
+    cout << "\nBilangan asli: " << pembalik.getBilangan() << endl;
+    cout << "Hasil iteratif: " << pembalik.balikIteratif() << endl;
+    cout << "Hasil rekursif: " << pembalik.balikRekursif() << endl;
+    
+    return 0;
+}
